@@ -3,24 +3,12 @@ import { DragStrip } from "@multica/views/platform";
 import { MulticaIcon } from "@multica/ui/components/common/multica-icon";
 import { useConfigStore } from "@multica/core/config";
 
-function requireRuntimeAppUrl(): string {
-  const runtimeConfig = window.desktopAPI.runtimeConfig;
-  if (!runtimeConfig.ok) {
-    throw new Error(
-      "Invariant violated: DesktopLoginPage rendered before App accepted runtime config",
-    );
-  }
-  return runtimeConfig.config.appUrl;
-}
-
 export function DesktopLoginPage() {
-  const webUrl = requireRuntimeAppUrl();
   const oidcProviderName = useConfigStore((state) => state.oidcProviderName);
-  const handleExternalLogin = () => {
-    // The web callback redirects back via multica:// with the Multica token.
-    window.desktopAPI.openExternal(
-      `${webUrl}/login?platform=desktop`,
-    );
+  const handleBrowserLogin = () => {
+    // Ask main to mint a one-time nonce and open the web login page in the
+    // default browser. The deep-link callback is accepted only with that nonce.
+    void window.desktopAPI.startBrowserLogin();
   };
 
   return (
@@ -32,11 +20,11 @@ export function DesktopLoginPage() {
           // Auth store update triggers AppContent re-render → shows DesktopShell.
           // Initial workspace navigation happens in routes.tsx via IndexRedirect.
         }}
-        onGoogleLogin={handleExternalLogin}
+        onGoogleLogin={handleBrowserLogin}
         oidc={
           oidcProviderName ? { providerName: oidcProviderName } : undefined
         }
-        onOIDCLogin={oidcProviderName ? handleExternalLogin : undefined}
+        onOIDCLogin={oidcProviderName ? handleBrowserLogin : undefined}
       />
     </div>
   );

@@ -89,7 +89,7 @@ describe("bucketDiagnosticPath", () => {
     expect(bucketDiagnosticPath("/login")).toBe("/login");
     expect(bucketDiagnosticPath("/workspaces/new")).toBe("/workspaces/new");
     expect(bucketDiagnosticPath("/invitations")).toBe("/invitations");
-    expect(bucketDiagnosticPath("/auth/callback")).toBe("/auth/callback");
+    expect(bucketDiagnosticPath("/login/callback")).toBe("/login/callback");
   });
 
   it("templates the invitation id", () => {
@@ -130,7 +130,7 @@ describe("route coverage stays in step with paths.ts", () => {
   const RAW_SECOND_ID = "second-raw-identifier-value";
 
   function buildAll(): string[] {
-    const scoped = paths.workspace(SLUG) as Record<string, (...args: string[]) => string>;
+    const scoped = paths.workspace(SLUG) as unknown as Record<string, (...args: string[]) => string>;
     const global = {
       login: paths.login,
       newWorkspace: paths.newWorkspace,

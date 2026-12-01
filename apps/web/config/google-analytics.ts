@@ -25,7 +25,7 @@ export function resolveGoogleAnalyticsId(env: RuntimeEnv): string | undefined {
 // Query params that are safe and useful to report. Everything else is
 // dropped: the app carries live credentials in the query string — IM bind
 // tokens (`/wecom/bind?token=…` and friends), OAuth `code`/`state` on
-// `/auth/callback`, CLI login `cli_callback`/`cli_state`, `next` redirect
+// `/login/callback`, CLI login `cli_callback`/`cli_state`, `next` redirect
 // targets — and GA would otherwise record the full URL (page_location /
 // page_referrer). An allowlist keeps new secret-bearing params out by default.
 const ALLOWED_QUERY_PARAMS = new Set([
@@ -75,10 +75,12 @@ const GLOBAL_ROUTES_OUTSIDE_RESERVED = new Set(["join", "lark", "slack", "telegr
 // workspace page rather than echoing an unknown segment.
 const WORKSPACE_SECTIONS = new Set([
   "agents",
+  "apps",
   "attachments",
   "autopilots",
   "billing",
   "chat",
+  "docs",
   "inbox",
   "issues",
   "members",
